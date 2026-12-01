@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.limbo.enigmax.runtime.EnigmaRuntimeModule"]
+  }
+}

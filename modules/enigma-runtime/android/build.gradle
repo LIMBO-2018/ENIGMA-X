@@ -1,0 +1,9 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+
+group = 'com.limbo.enigmax.runtime'
+version = '1.6.0'
+
+android {
+  namespace 'com.limbo.enigmax.runtime'
+}

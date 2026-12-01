@@ -1,0 +1,7 @@
+{
+  "name": "enigma-runtime",
+  "version": "1.6.0",
+  "private": true,
+  "main": "src/EnigmaRuntimeModule.ts",
+  "description": "Read-only Android runtime capability provider for ENIGMA X"
+}
