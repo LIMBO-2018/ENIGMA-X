@@ -28,6 +28,11 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.io.File
 
+private const val USB_RECIP_DEVICE = 0
+private const val USB_REQ_GET_DESCRIPTOR = 6
+private const val USB_DT_DEVICE = 1
+private const val USB_DT_CONFIG = 2
+
 /**
  * Read-only Android posture provider.
  * It never invokes su, shells, scanners, package installers, or radio controls.
@@ -152,8 +157,8 @@ class EnigmaRuntimeModule : Module() {
             fun readStandardDescriptor(type: Int, length: Int): ByteArray? {
               val buffer = ByteArray(length)
               val count = connection.controlTransfer(
-                UsbConstants.USB_DIR_IN or UsbConstants.USB_TYPE_STANDARD or UsbConstants.USB_RECIP_DEVICE,
-                UsbConstants.USB_REQ_GET_DESCRIPTOR,
+                UsbConstants.USB_DIR_IN or UsbConstants.USB_TYPE_STANDARD or USB_RECIP_DEVICE,
+                USB_REQ_GET_DESCRIPTOR,
                 type shl 8,
                 0,
                 buffer,
@@ -162,8 +167,8 @@ class EnigmaRuntimeModule : Module() {
               )
               return if (count > 0) buffer.copyOf(count) else null
             }
-            val deviceDescriptor = readStandardDescriptor(UsbConstants.USB_DT_DEVICE, 18)
-            val configDescriptor = readStandardDescriptor(UsbConstants.USB_DT_CONFIG, 9)
+            val deviceDescriptor = readStandardDescriptor(USB_DT_DEVICE, 18)
+            val configDescriptor = readStandardDescriptor(USB_DT_CONFIG, 9)
             val allDescriptors = connection.rawDescriptors ?: byteArrayOf()
             val digest = MessageDigest.getInstance("SHA-256").digest(allDescriptors)
             promise.resolve(mapOf(
