@@ -3,7 +3,8 @@ import Constants from "expo-constants";
 import * as ReactNative from "react-native";
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Record<string, string | undefined>;
-const deepLinkScheme = Constants.expoConfig?.scheme ?? "enigmax";
+const configuredScheme = Constants.expoConfig?.scheme;
+const deepLinkScheme = typeof configuredScheme === "string" ? configuredScheme : configuredScheme?.[0] ?? "enigmax";
 
 const env = {
   portal: extra.oauthPortalUrl ?? process.env.EXPO_PUBLIC_OAUTH_PORTAL_URL ?? "",

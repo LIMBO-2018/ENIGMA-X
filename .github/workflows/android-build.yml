@@ -52,7 +52,7 @@ jobs:
           pnpm test:companion
           pnpm audit:release
           pnpm check
-          pnpm test
+          pnpm test -- --exclude tests/enigma.companion.test.ts --exclude tests/enigma.tool-execution.test.ts
 
       - name: Generate Android project
         run: pnpm android:prebuild
